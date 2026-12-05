@@ -65,6 +65,7 @@ L'app a **5 onglets** : Aujourd'hui, Programme, Progrès, Nutrition, Profil.
 - **Ressenti** après chaque exercice (facile, correct, trop dur). Il règle la charge de la fois suivante, et deux « trop dur » d'affilée donnent −10 % et une série de moins.
 - **Lest** possible (ceinture pour tractions et dips, haltères pour les sauts).
 - Boutons : remplacer, fiche (vidéo en boucle sans le son, consignes, erreurs fréquentes), note, passer, abandonner.
+- **Échauffement** : sous chaque étape, des boutons ouvrent la fiche avec vidéo des mouvements cités (mobilité, gammes, squats…).
 - **Fin de séance** : records battus avec une petite animation, et dépense estimée.
 
 ### Programme
@@ -131,7 +132,7 @@ L'app a **5 onglets** : Aujourd'hui, Programme, Progrès, Nutrition, Profil.
 - React 18, TypeScript, Vite 6 ;
 - vite-plugin-pwa (appli installable et hors ligne) ;
 - Dexie 4 (base en version 2) ;
-- Vitest (150 tests unitaires) et Playwright (4 parcours au format iPhone dans `e2e/`, 165 vérifications) ;
+- Vitest (153 tests unitaires) et Playwright (4 parcours au format iPhone dans `e2e/`, 168 vérifications) ;
 - @zxing (lecture des codes-barres).
 
 ```bash

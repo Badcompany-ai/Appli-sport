@@ -1,3 +1,4 @@
+import { ficheExercice } from './fichesEchauffement';
 import { describe, expect, it } from 'vitest';
 import { adapterSeance, candidats, estDisponible, prevoir, repsEquivalentes, type Contexte } from './remplacement';
 import { PRESETS, type Dispo } from './materiel';
@@ -158,7 +159,7 @@ import { VIDEOS } from './videos';
 describe('vidéos', () => {
   it('chaque vidéo listée correspond à un exercice existant et a un identifiant YouTube valide', () => {
     for (const [id, v] of Object.entries(VIDEOS)) {
-      expect(exercice(id), id).toBeDefined();
+      expect(ficheExercice(id), id).toBeDefined();
       expect(v.id).toMatch(/^[A-Za-z0-9_-]{11}$/);
     }
   });

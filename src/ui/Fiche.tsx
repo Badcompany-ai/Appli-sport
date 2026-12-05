@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { exercice, NOMS_MUSCLES, NOMS_MOUVEMENTS } from '../domain/exercices';
+import { ficheExercice } from '../domain/fichesEchauffement';
 import { lienRecherche, VIDEOS } from '../domain/videos';
 import { nomEquipement } from '../domain/materiel';
 import { Feuille } from './Feuille';
@@ -8,7 +9,7 @@ import { Feuille } from './Feuille';
 export function Fiche({ id, onFermer }: { id: string; onFermer: () => void }) {
   const [courant, setCourant] = useState(id);
   const [video, setVideo] = useState(false);
-  const ex = exercice(courant);
+  const ex = ficheExercice(courant);
   if (!ex) return null;
   const v = VIDEOS[ex.id];
   const enLigne = typeof navigator === 'undefined' || navigator.onLine;

@@ -218,6 +218,10 @@ textarea.champ { width: 100%; min-height: 120px; background: var(--carte-2); col
 .interrupteur:checked { background: var(--accent); }
 .interrupteur:checked::after { transform: translateX(20px); }
 .liste-etapes { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--texte); font-size: var(--t-3); line-height: 1.4; }
+/* Fiches liées à une étape d'échauffement : sous le texte, assez grandes pour le pouce. */
+.liste-etapes li > span:first-child { display: block; }
+.fiches-etape { flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.bouton.fiche-etape { min-height: 44px; padding: 0 14px; font-size: var(--t-2); gap: 8px; border-radius: 22px; }
 .citation { background: var(--carte-2); border-radius: 12px; padding: 12px; font-size: var(--t-3); line-height: 1.4; -webkit-user-select: text; user-select: text; }
 .element-liste { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #222224; }
 .element-liste:last-child { border-bottom: none; }
