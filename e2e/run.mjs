@@ -258,6 +258,14 @@ try {
   await page.getByRole('button', { name: 'Commencer' }).click();
   verifier(await vu(page.getByRole('heading', { name: 'Échauffement' })), 'échauffement guidé avant la séance');
   await capture('14-echauffement');
+  verifier(await vu(page.getByRole('button', { name: 'Fiche et vidéo : Talons-fesses' })), 'fiche des gammes d’échauffement accessible');
+  await page.getByRole('button', { name: 'Fiche et vidéo : Mobilité de cheville genou au mur' }).click();
+  verifier(await vu(page.getByRole('button', { name: 'Voir la démonstration' })), 'fiche de mobilité avec vidéo depuis l’échauffement');
+  await capture('14b-echauffement-fiche');
+  await page.getByRole('button', { name: 'Fermer' }).last().click();
+  await page.getByRole('button', { name: 'Fiche et vidéo : Talons-fesses' }).click();
+  verifier(await vu(page.getByText('Ramener le talon vers la fesse', { exact: false })), 'consignes des talons-fesses');
+  await page.getByRole('button', { name: 'Fermer' }).last().click();
   await page.getByRole('button', { name: 'Échauffement fait' }).click();
   verifier(await vu(page.getByRole('heading', { name: 'Squat jump' })), 'premier exercice après l’échauffement');
   verifier(await vu(page.getByText('Série 1 sur 4')), 'reprise : 4 séries de sauts');

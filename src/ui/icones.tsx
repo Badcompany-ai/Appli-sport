@@ -30,3 +30,8 @@ export const IconeMinuteur = () => (
     <circle cx="10" cy="11" r="7" /><line x1="10" y1="11" x2="10" y2="7" /><line x1="8" y1="2" x2="12" y2="2" />
   </svg>
 );
+export const IconeLecture = () => (
+  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" style={{ fill: 'currentColor', flexShrink: 0 }}>
+    <path d="M4 2.5v11l9.5-5.5z" />
+  </svg>
+);

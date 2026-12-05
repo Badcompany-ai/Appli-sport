@@ -72,6 +72,8 @@ export const VIDEOS: Record<string, Video> = {
   "traineau-poussee": { id: "QwscR2BhdEg", titre: "How To Do The Sled Push", chaine: "PureGym", verifieeLe: '2026-11-20' },
   "navettes-cod": { id: "wYj-CpSmVBo", titre: "Polytan SMART - 5-10-5 Shuttle Test", chaine: "Polytan EMEA - WE MAKE SPORT.", verifieeLe: '2026-11-20' },
   "pas-chasses": { id: "HH3qOmYcJzA", titre: "Lateral Shuffle", chaine: "The Active Life", verifieeLe: '2026-11-20' },
+  "gamme-montees-genoux": { id: "sTvekaq6vOU", titre: "How To Do High Knees", chaine: "PureGym", verifieeLe: '2026-12-05' },
+  "gamme-talons-fesses": { id: "iHgbjIbU7zw", titre: "Butt Kicks Running Form Drill Demonstration", chaine: "StrengthRunning", verifieeLe: '2026-12-05' },
   "lancer-mb-poitrine": { id: "ndDpj4-DU-0", titre: "Standing Medicine Ball Chest Pass Against Wall", chaine: "Matthew Angeloni", verifieeLe: '2026-11-20', vertical: true },
   "lancer-mb-rotation": { id: "o9BC7lgN1bo", titre: "How To Do A STANDING MEDICINE BALL ROTATIONAL THROW AGAINST A WALL | Exercise Demonstration Video", chaine: "Live Lean TV Daily Exercises", verifieeLe: '2026-11-20' },
   "lancer-ballon-basket": { id: "Xu5dnbIQdqk", titre: "Chest Pass Basics", chaine: "Squatch Sports", verifieeLe: '2026-11-20', vertical: true },

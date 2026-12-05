@@ -17,7 +17,7 @@ import { etatRepos, lienRaccourci, prolonger } from '../../domain/repos';
 import { ilYA, kg, minSec } from '../../domain/format';
 import { bip, garderEcranAllume, preparerSon } from '../../platform/appareil';
 import { afficherBandeau } from '../bandeau';
-import { IconeFermer, IconeMinuteur, IconePlus } from '../icones';
+import { IconeFermer, IconeLecture, IconeMinuteur, IconePlus } from '../icones';
 import { useReglage } from '../reglages';
 import { Feuille } from '../Feuille';
 import { apresSerie, membresDuGroupe, serieSuivante } from '../../domain/enchainement';
@@ -25,6 +25,7 @@ import { Fiche } from '../Fiche';
 import { candidats, convertir } from '../../domain/remplacement';
 import { NOMS_MOUVEMENTS, exercice } from '../../domain/exercices';
 import { seriesEchauffement } from '../../domain/echauffement';
+import { fichesEtape } from '../../domain/fichesEchauffement';
 import { recordsBattus } from '../../domain/records';
 import { PRESETS } from '../../domain/materiel';
 import { dureeNavette, epreuve, vo2DepuisPalier } from '../../domain/niveau';
@@ -45,6 +46,7 @@ export function ModeSeance({ seanceId, onFermer }: { seanceId: string; onFermer:
   const [menu, setMenu] = useState(false);
   const [note, setNote] = useState(false);
   const [fiche, setFiche] = useState(false);
+  const [ficheEch, setFicheEch] = useState<string | null>(null);
   const [remplacer, setRemplacer] = useState(false);
   const [signalement, setSignalement] = useState(false);
   const [douleurs, setDouleurs] = useReglage('douleurs');
@@ -86,13 +88,30 @@ export function ModeSeance({ seanceId, onFermer }: { seanceId: string; onFermer:
         <span className="doux">Environ 8 à 10 minutes, de plus en plus intense.</span>
         <div className="carte">
           <ol className="liste-etapes" style={{ fontSize: 'var(--t-4)', gap: 12 }}>
-            {plan.echauffement.map((e) => <li key={e}>{e}</li>)}
+            {plan.echauffement.map((e) => {
+              const fiches = fichesEtape(e);
+              return (
+                <li key={e}>
+                  <span>{e}</span>
+                  {fiches.length > 0 && (
+                    <span className="ligne fiches-etape">
+                      {fiches.map((f) => (
+                        <button key={f.id} className="bouton fiche-etape" onClick={() => setFicheEch(f.id)} aria-label={`Fiche et vidéo : ${f.nom}`}>
+                          <IconeLecture /> {f.nom}
+                        </button>
+                      ))}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </div>
         <div style={{ flexGrow: 1 }} />
         <button className="bouton principal geant" onClick={() => { preparerSon(); void modifierSeance(seance.id, { echauffementFait: true }); }}>
           Échauffement fait
         </button>
+        {ficheEch && <Fiche id={ficheEch} onFermer={() => setFicheEch(null)} />}
       </div>
     );
   }

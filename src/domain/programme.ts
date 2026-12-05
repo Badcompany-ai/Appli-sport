@@ -158,6 +158,9 @@ const ECH_TEST = [
   'Bien récupérer (2 à 3 minutes) avant chaque épreuve'
 ];
 
+/** Toutes les étapes d'échauffement du programme (sert aux tests des fiches). */
+export const ETAPES_ECHAUFFEMENT: readonly string[] = [...ECH_BAS, ...ECH_HAUT, ...ECH_VITESSE, ...ECH_TEST];
+
 const CONTRASTE: CleePhase[] = ['c2', 'c3', 'c4'];
 
 const A: Modele = {
